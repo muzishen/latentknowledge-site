@@ -1,0 +1,33 @@
+name: Import public research site
+on:
+  push:
+    branches: [pages-migration]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out migration inputs
+        uses: actions/checkout@v4
+        with:
+          path: inputs
+          persist-credentials: false
+      - name: Check out the Pages branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - name: Import the public pages and verify every asset
+        run: |
+          test "$(git -C site rev-parse HEAD)" = e8b7abf635bdf539885e73c570f4d9ac62a70e5f
+          python inputs/migration/import_site.py site
+      - name: Publish the website files to the repository
+        working-directory: site
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git commit -m "Publish the bilingual NExT-LFM research site"
+          git push origin HEAD:main
