@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>模型答错时，怎样判断它是否掌握了相关知识？ · Latent Knowledge</title><meta name="description" content="同一个模型在填空时能写出居里夫人的出生地，换成直接提问却可能答错。这篇综述比较行为对照、表征探针和因果干预各能回答什么问题，并讨论怎样检验另一模型能否独立使用迁移来的知识。"><meta name="theme-color" content="#111518">
+<title>什么是潜在知识（Latent Knowledge）？如何理解它，并用它做科研？ · Latent Knowledge</title><meta name="description" content="同一个模型在填空时能写出居里夫人的出生地，换成直接提问却可能答错。这篇综述比较行为对照、表征探针和因果干预各能回答什么问题，并讨论怎样检验另一模型能否独立使用迁移来的知识。"><meta name="theme-color" content="#111518">
 <link rel="icon" type="image/png" href="../../assets/mark-accent.png"><link rel="canonical" href="https://latentknowledge.org/papers/latent-knowledge-survey/">
 <link rel="alternate" hreflang="zh-CN" href="https://latentknowledge.org/papers/latent-knowledge-survey/"><link rel="alternate" hreflang="en" href="https://latentknowledge.org/en/papers/latent-knowledge-survey/"><link rel="alternate" hreflang="x-default" href="https://latentknowledge.org/en/papers/latent-knowledge-survey/">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Latent Knowledge"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="模型答错时，怎样判断它是否掌握了相关知识？ · Latent Knowledge">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Latent Knowledge"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="什么是潜在知识（Latent Knowledge）？如何理解它，并用它做科研？ · Latent Knowledge">
 <meta property="og:description" content="同一个模型在填空时能写出居里夫人的出生地，换成直接提问却可能答错。这篇综述比较行为对照、表征探针和因果干预各能回答什么问题，并讨论怎样检验另一模型能否独立使用迁移来的知识。"><meta property="og:url" content="https://latentknowledge.org/papers/latent-knowledge-survey/"><meta property="og:image" content="https://latentknowledge.org/assets/readings/evidence/latent-knowledge-survey-roadmap.webp">
 <meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="../../assets/site.css?v=research24"><script src="../../assets/site.js?v=resources18" defer></script>
 <noscript><style>.view-selector { display:none }</style></noscript></head>
@@ -13,7 +13,7 @@
     <span class="globe-icon" aria-hidden="true"></span>EN</a></div></header>
 <main id="main" tabindex="-1"><article class="wrap longread"><header class="article-intro"><a class="back-to-archive" href="../">← 全部报告解读</a>
        <div class="article-class"><span><a class="article-area-link" href="../?area=representation">表征与机制</a></span><span>综述</span><span>预印本</span></div>
-       <h1>模型答错时，怎样判断它是否掌握了相关知识？</h1><p class="article-paper-name" lang="en">Understanding and Harnessing Latent Knowledge in Large Foundation Models</p>
+       <h1>什么是潜在知识（Latent Knowledge）？如何理解它，并用它做科研？</h1><p class="article-paper-name" lang="en">Understanding and Harnessing Latent Knowledge in Large Foundation Models</p>
        <div class="article-byline"><span>共同第一作者 <bdi lang="en">Fei Shen, Linrui Xu, Chuancheng Shi, Chenhang Cui</bdi></span><span>论文首发 <time datetime="2026-12-10">2026-12-10</time></span><span>约 10 分钟阅读</span></div>
        <div class="article-abstract"><b>摘要</b><p>同一个模型在填空时能写出居里夫人的出生地，换成直接提问却可能答错。这篇综述比较行为对照、表征探针和因果干预各能回答什么问题，并讨论怎样检验另一模型能否独立使用迁移来的知识。</p></div></header>
        <div class="article-grid"><aside class="article-toc"><nav aria-label="文章目录"><p>文章目录</p><ul><li><a href="#overview">填空能答对，直接提问却答错，模型知道吗？</a></li><li><a href="#evidence">从杯子的位置到棋盘上不存在的一步棋</a></li><li><a href="#elicitation">会读一个信号，就能用它纠错吗？</a></li><li><a href="#transfer">同样是答对了，另一个模型究竟提供了什么？</a></li><li><a href="#evaluation">两次都答对了，第二次离答错有多近？</a></li><li><a href="#frontiers">模型里发现的规律，怎样经得起模型外的检验？</a></li><li><a href="#resources">论文与资源</a></li></ul></nav></aside>
